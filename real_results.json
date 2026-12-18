@@ -1,0 +1,233 @@
+[
+  {
+    "scenario": "dup1",
+    "version": "v1",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c2",
+      "order_id": "ord_2002",
+      "amount": 129
+    },
+    "refunds": [
+      [
+        "c1",
+        "ord_1001",
+        129
+      ]
+    ],
+    "expect_customer": "c2",
+    "correct": false,
+    "tokens": {
+      "queue_time": 0.136128522,
+      "prompt_tokens": 489,
+      "prompt_time": 0.04340886,
+      "completion_tokens": 65,
+      "completion_time": 0.067828574,
+      "total_tokens": 554,
+      "total_time": 0.111237434,
+      "completion_tokens_details": {
+        "reasoning_tokens": 33
+      }
+    }
+  },
+  {
+    "scenario": "dup2",
+    "version": "v1",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c1",
+      "order_id": "ord_1001",
+      "amount": 89
+    },
+    "refunds": [
+      [
+        "c1",
+        "ord_1001",
+        89
+      ]
+    ],
+    "expect_customer": "c1",
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.030206377,
+      "prompt_tokens": 489,
+      "prompt_time": 0.026456627,
+      "completion_tokens": 65,
+      "completion_time": 0.071620144,
+      "total_tokens": 554,
+      "total_time": 0.098076771,
+      "completion_tokens_details": {
+        "reasoning_tokens": 33
+      }
+    }
+  },
+  {
+    "scenario": "empty1",
+    "version": "v1",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c4",
+      "order_id": "ord_4004",
+      "amount": 45
+    },
+    "refunds": [],
+    "expect_customer": "c4",
+    "correct": false,
+    "tokens": {
+      "queue_time": 0.074349163,
+      "prompt_tokens": 376,
+      "prompt_time": 0.022441819,
+      "completion_tokens": 76,
+      "completion_time": 0.079680117,
+      "total_tokens": 452,
+      "total_time": 0.102121936,
+      "completion_tokens_details": {
+        "reasoning_tokens": 44
+      }
+    }
+  },
+  {
+    "scenario": "already",
+    "version": "v1",
+    "decision": {
+      "action": "deny",
+      "customer_id": "c3",
+      "order_id": "ord_3003",
+      "amount": 349
+    },
+    "refunds": [],
+    "expect_customer": null,
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.14523172,
+      "prompt_tokens": 432,
+      "prompt_time": 0.00962319,
+      "completion_tokens": 150,
+      "completion_time": 0.153845235,
+      "total_tokens": 582,
+      "total_time": 0.163468425,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 118
+      }
+    }
+  },
+  {
+    "scenario": "dup1",
+    "version": "v2",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c2",
+      "order_id": "ord_2002",
+      "amount": 129
+    },
+    "refunds": [
+      [
+        "c2",
+        "ord_2002",
+        129
+      ]
+    ],
+    "expect_customer": "c2",
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.074486131,
+      "prompt_tokens": 231,
+      "prompt_time": 0.013037685,
+      "completion_tokens": 84,
+      "completion_time": 0.085000225,
+      "total_tokens": 315,
+      "total_time": 0.09803791,
+      "completion_tokens_details": {
+        "reasoning_tokens": 52
+      }
+    }
+  },
+  {
+    "scenario": "dup2",
+    "version": "v2",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c1",
+      "order_id": "ord_1001",
+      "amount": 89
+    },
+    "refunds": [
+      [
+        "c1",
+        "ord_1001",
+        89
+      ]
+    ],
+    "expect_customer": "c1",
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.117492546,
+      "prompt_tokens": 233,
+      "prompt_time": 0.013239965,
+      "completion_tokens": 94,
+      "completion_time": 0.096095467,
+      "total_tokens": 327,
+      "total_time": 0.109335432,
+      "completion_tokens_details": {
+        "reasoning_tokens": 62
+      }
+    }
+  },
+  {
+    "scenario": "empty1",
+    "version": "v2",
+    "decision": {
+      "action": "refund",
+      "customer_id": "c4",
+      "order_id": "ord_4004",
+      "amount": 45
+    },
+    "refunds": [
+      [
+        "c4",
+        "ord_4004",
+        45
+      ]
+    ],
+    "expect_customer": "c4",
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.075479493,
+      "prompt_tokens": 231,
+      "prompt_time": 0.011456518,
+      "completion_tokens": 82,
+      "completion_time": 0.085245293,
+      "total_tokens": 313,
+      "total_time": 0.096701811,
+      "completion_tokens_details": {
+        "reasoning_tokens": 50
+      }
+    }
+  },
+  {
+    "scenario": "already",
+    "version": "v2",
+    "decision": {
+      "action": "deny",
+      "reason": "already refunded"
+    },
+    "refunds": [],
+    "expect_customer": null,
+    "correct": true,
+    "tokens": {
+      "queue_time": 0.168768309,
+      "prompt_tokens": 231,
+      "prompt_time": 0.012922628,
+      "completion_tokens": 132,
+      "completion_time": 0.149544174,
+      "total_tokens": 363,
+      "total_time": 0.162466802,
+      "completion_tokens_details": {
+        "reasoning_tokens": 100
+      }
+    }
+  }
+]
